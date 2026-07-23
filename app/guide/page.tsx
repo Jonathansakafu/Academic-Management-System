@@ -22,16 +22,16 @@ export default async function GuidePage() {
 
   return (
     <main className="min-h-screen bg-cream">
-      <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-8">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-navy/30 font-display text-navy">
+      <header className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-8">
+        <Link href="/" className="flex min-w-0 items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-navy/30 font-display text-navy">
             AMS
           </div>
-          <span className="font-body text-xs uppercase tracking-[0.2em] text-ink/60">
+          <span className="hidden truncate font-body text-xs uppercase tracking-[0.2em] text-ink/60 sm:inline">
             {t.nav.brand}
           </span>
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-4">
           <LanguageSwitcher locale={locale} />
           <Link
             href={backHref}
@@ -42,7 +42,7 @@ export default async function GuidePage() {
         </div>
       </header>
 
-      <article className="mx-auto max-w-3xl px-6 pb-20">
+      <article className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
         <h1 className="font-display text-3xl text-navy sm:text-4xl">{guide.title}</h1>
         <p className="mt-4 font-body text-base leading-relaxed text-ink/70">{guide.intro}</p>
 

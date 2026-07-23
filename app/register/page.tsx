@@ -41,18 +41,18 @@ export default async function RegisterPage() {
         </p>
       </section>
 
-      <section className="flex items-center justify-center p-8">
+      <section className="flex items-center justify-center p-5 sm:p-8">
         <div className="w-full max-w-sm">
-          <div className="mb-8 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3 lg:hidden">
-              <div className="h-10 w-10 rounded-full border border-navy/30 flex items-center justify-center font-display text-navy">
+          <div className="mb-8 flex items-center justify-between gap-3">
+            <Link href="/" className="flex min-w-0 items-center gap-3 lg:hidden">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-navy/30 font-display text-navy">
                 AMS
               </div>
-              <span className="font-body text-xs tracking-[0.2em] uppercase text-ink/60">
+              <span className="hidden truncate font-body text-xs tracking-[0.2em] uppercase text-ink/60 sm:inline">
                 {t.nav.brand}
               </span>
             </Link>
-            <div className="ml-auto">
+            <div className="shrink-0">
               <LanguageSwitcher locale={locale} />
             </div>
           </div>

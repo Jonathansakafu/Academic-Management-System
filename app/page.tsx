@@ -28,17 +28,17 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-cream">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-8">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full border border-navy/30 flex items-center justify-center font-display text-navy">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-8">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-navy/30 font-display text-navy">
             AMS
           </div>
-          <span className="font-body text-xs tracking-[0.2em] uppercase text-ink/60">
+          <span className="hidden truncate font-body text-xs tracking-[0.2em] uppercase text-ink/60 sm:inline">
             {t.nav.brand}
           </span>
         </div>
 
-        <nav className="flex items-center gap-4">
+        <nav className="flex flex-wrap items-center gap-3 sm:gap-4">
           <Link
             href="/guide"
             className="hidden font-body text-sm font-medium text-ink/70 hover:text-navy sm:inline"
@@ -49,7 +49,7 @@ export default async function Home() {
           {session?.user ? (
             <Link
               href={dashboardHref ?? "/login"}
-              className="rounded-md bg-navy px-5 py-2.5 font-body text-sm font-medium text-cream transition hover:bg-navy-light"
+              className="rounded-md bg-navy px-4 py-2.5 font-body text-sm font-medium text-cream transition hover:bg-navy-light sm:px-5"
             >
               {t.nav.dashboard}
             </Link>
@@ -63,7 +63,7 @@ export default async function Home() {
               </Link>
               <Link
                 href="/register"
-                className="rounded-md bg-navy px-5 py-2.5 font-body text-sm font-medium text-cream transition hover:bg-navy-light"
+                className="rounded-md bg-navy px-4 py-2.5 font-body text-sm font-medium text-cream transition hover:bg-navy-light sm:px-5"
               >
                 {t.nav.register}
               </Link>
