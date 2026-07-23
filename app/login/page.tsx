@@ -1,0 +1,67 @@
+import Link from "next/link";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import LanguageSwitcher from "@/lib/i18n/language-switcher";
+import ChatbotWidget from "@/components/chatbot/chatbot-widget";
+import LoginForm from "./login-form";
+
+export default function LoginPage() {
+  const { t, locale } = getDictionary();
+
+  return (
+    <main className="min-h-screen grid lg:grid-cols-2 bg-cream">
+      {/* Brand panel */}
+      <section className="relative hidden lg:flex flex-col justify-between bg-navy text-cream p-12 overflow-hidden">
+        <div className="absolute inset-0 bg-ledger-lines opacity-[0.15] pointer-events-none" />
+
+        <Link href="/" className="relative flex items-center gap-3">
+          <div className="h-11 w-11 rounded-full border border-gold/60 flex items-center justify-center font-display text-gold text-lg">
+            AMS
+          </div>
+          <span className="font-body text-sm tracking-[0.2em] uppercase text-cream/70">
+            {t.nav.brand}
+          </span>
+        </Link>
+
+        <div className="relative max-w-md">
+          <p className="font-display text-4xl leading-tight">
+            {t.auth.loginBrandTitle}
+          </p>
+          <div className="mt-6 h-px w-16 bg-gold" />
+          <p className="mt-6 font-body text-cream/70 text-sm leading-relaxed">
+            {t.auth.loginBrandBody}
+          </p>
+        </div>
+
+        <p className="relative font-body text-xs text-cream/40">
+          © {new Date().getFullYear()} {t.nav.brand}
+        </p>
+      </section>
+
+      {/* Login form */}
+      <section className="flex items-center justify-center p-8">
+        <div className="w-full max-w-sm">
+          <div className="mb-8 flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-3 lg:hidden">
+              <div className="h-10 w-10 rounded-full border border-navy/30 flex items-center justify-center font-display text-navy">
+                AMS
+              </div>
+              <span className="font-body text-xs tracking-[0.2em] uppercase text-ink/60">
+                {t.nav.brand}
+              </span>
+            </Link>
+            <div className="ml-auto">
+              <LanguageSwitcher locale={locale} />
+            </div>
+          </div>
+
+          <h1 className="font-display text-3xl text-navy">{t.auth.loginTitle}</h1>
+          <p className="mt-2 font-body text-sm text-ink/60">{t.auth.loginSubtitle}</p>
+
+          <LoginForm t={t} />
+        </div>
+      </section>
+
+      <ChatbotWidget locale={locale} />
+    </main>
+  );
+}
