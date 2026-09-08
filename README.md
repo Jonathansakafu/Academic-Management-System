@@ -1,5 +1,9 @@
 # Academic Management System — Phase 1 (Foundation)
 
+**Live:** <https://academic-management-system-xi.vercel.app>
+
+**Part of my portfolio:** <https://portfolio-seven-dun-d8pz65t7l6.vercel.app>
+
 Hii ni foundation ya mfumo: **Auth + Database schema + Admin/Teacher/Student
 dashboards za msingi**. Phase zinazofuata (attendance, assignments, fees,
 report cards, analytics) zitajengwa juu ya msingi huu.
